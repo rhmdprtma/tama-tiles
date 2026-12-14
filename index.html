@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>TAMA TILES - by Tama-ID</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="game">
+  <div class="lane"></div><div class="lane"></div><div class="lane"></div><div class="lane"></div>
+  <div id="tiles-layer"></div>
+
+  <div class="top">
+    <div class="brand">
+      <img src="assets/icon.jpg" alt="TAMA">
+      <div><div class="logo">TAMA <span>TILES</span></div><div class="by">BY TAMA-ID</div></div>
+    </div>
+    <div class="score-box"><b id="score">0</b><div id="comboText">COMBO x0</div></div>
+  </div>
+
+  <div id="judgement" class="judgement"></div>
+  <div id="comboBadge" class="combo hidden">COMBO x0 🔥</div>
+  <div id="yt-player" class="hidden"></div>
+  <audio id="localAudio" class="hidden"></audio>
+</div>
+
+<div id="menu">
+  <img src="assets/icon.jpg" class="menu-logo" alt="TAMA">
+  <div class="menu-sub">BY TAMA-ID</div>
+  <h1>TAMA<br><span>TILES</span></h1>
+  <p>Game piano tap-tap ala Magic Tiles 3.<br>Ubin jatuh sesuai ketukan drum.<br>Import lagu lu sendiri!</p>
+
+  <div class="section-title">🎵 1. PILIH LAGU LU</div>
+  <div class="card">
+    <label class="label">A. Dari YouTube (masukin link)</label>
+    <input id="ytLink" placeholder="https://youtu.be/... atau https://youtube.com/watch?v=...">
+    <div class="row">
+      <input id="ytBpm" type="number" value="120" placeholder="BPM">
+      <button class="btn-small" onclick="loadYoutube()">LOAD YOUTUBE</button>
+    </div>
+    <div id="ytStatus" class="status">Belum ada lagu YouTube. Isi BPM lagu itu (biasanya 100-140).</div>
+  </div>
+
+  <div class="card">
+    <label class="label">B. Dari HP (file MP3)</label>
+    <input type="file" id="mp3File" accept="audio/*">
+    <div id="mp3Status" class="status">Belum ada MP3. Pilih file dari HP lu, beat-nya auto-detect.</div>
+  </div>
+
+  <div class="section-title">⚡ 2. KESULITAN</div>
+  <div class="diff-row">
+    <button class="diff active" onclick="setDiff(0,this)">EASY</button>
+    <button class="diff" onclick="setDiff(1,this)">MEDIUM</button>
+    <button class="diff" onclick="setDiff(2,this)">HARD</button>
+  </div>
+
+  <button class="btn btn-green" onclick="mulaiGame()">▶ MULAI MAIN</button>
+  <button class="btn btn-dark" onclick="alert('CARA MAIN:\\n- Tap ubin ungu yang jatuh.\\n- Pas ketukan drum = PERFECT.\\n- Kalau ubin lewat bawah = GAME OVER.\\n- YouTube: ubin ngikutin BPM yang lu isi.\\n- MP3: ubin ngikutin drum asli lagu.')">❓ CARA MAIN</button>
+  <div class="footer">Made by Rahmad Pratama • Tama-ID • TAMA TILES v2.0</div>
+</div>
+
+<script src="https://www.youtube.com/iframe_api"></script>
+<script src="app.js"></script>
+</body>
+</html>
