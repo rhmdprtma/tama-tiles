@@ -7,60 +7,55 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-
 <div id="game">
   <div class="lane"></div><div class="lane"></div><div class="lane"></div><div class="lane"></div>
   <div id="tiles-layer"></div>
-
+  <div id="hit-line"><span>TAP DI SINI ⬇️</span></div>
+  <div id="fx-layer"></div>
   <div class="top">
-    <div class="brand">
-      <img src="assets/icon.jpg" alt="TAMA">
-      <div><div class="logo">TAMA <span>TILES</span></div><div class="by">BY TAMA-ID</div></div>
-    </div>
+    <div class="brand"><img src="assets/icon.jpg"><div><div class="logo">TAMA <span>TILES</span></div><div class="by">BY TAMA-ID</div></div></div>
     <div class="score-box"><b id="score">0</b><div id="comboText">COMBO x0</div></div>
   </div>
-
   <div id="judgement" class="judgement"></div>
   <div id="comboBadge" class="combo hidden">COMBO x0 🔥</div>
-  <div id="yt-player" class="hidden"></div>
-  <audio id="localAudio" class="hidden"></audio>
+  <div id="yt-player"></div>
+  <audio id="localAudio" preload="auto"></audio>
 </div>
 
 <div id="menu">
-  <img src="assets/icon.jpg" class="menu-logo" alt="TAMA">
-  <div class="menu-sub">BY TAMA-ID</div>
+  <img src="assets/icon.jpg" class="menu-logo">
+  <div class="menu-sub">BY TAMA-ID • V3 WARAS</div>
   <h1>TAMA<br><span>TILES</span></h1>
-  <p>Game piano tap-tap ala Magic Tiles 3.<br>Ubin jatuh sesuai ketukan drum.<br>Import lagu lu sendiri!</p>
+  <p>Ubin jatuh sesuai drum. Tap pas di garis ungu. Salah tap = KALAH!</p>
 
-  <div class="section-title">🎵 1. PILIH LAGU LU</div>
+  <div class="section-title">🎵 PILIH LAGU (PILIH SALAH SATU)</div>
   <div class="card">
-    <label class="label">A. Dari YouTube (masukin link)</label>
-    <input id="ytLink" placeholder="https://youtu.be/... atau https://youtube.com/watch?v=...">
-    <div class="row">
-      <input id="ytBpm" type="number" value="120" placeholder="BPM">
-      <button class="btn-small" onclick="loadYoutube()">LOAD YOUTUBE</button>
-    </div>
-    <div id="ytStatus" class="status">Belum ada lagu YouTube. Isi BPM lagu itu (biasanya 100-140).</div>
+    <label class="label">A. Lagu Default Lu (Paling Gampang)</label>
+    <button class="btn-small-full" onclick="pakaiSoundMp3()">🎵 PAKE sound.mp3 GUA</button>
+    <div id="defaultStatus" class="status">Upload dulu sound.mp3 lu ke assets/sound.mp3 di GitHub, baru tombol ini jalan.</div>
+  </div>
+  <div class="card">
+    <label class="label">B. Dari YouTube</label>
+    <input id="ytLink" placeholder="https://youtu.be/...">
+    <div class="row"><input id="ytBpm" type="number" value="120"><button class="btn-small" onclick="loadYoutube()">LOAD</button></div>
+    <div id="ytStatus" class="status">Isi link + BPM. Musiknya bakal bunyi pas main.</div>
+  </div>
+  <div class="card">
+    <label class="label">C. Dari HP (MP3 / M4A)</label>
+    <label for="mp3File" class="file-btn">📁 PILIH FILE DARI HP GUA</label>
+    <input type="file" id="mp3File" accept="audio/*,.m4a,.mp3" style="display:none">
+    <div id="mp3Status" class="status">File .mp3 / .m4a di HP lu bisa semua.</div>
   </div>
 
-  <div class="card">
-    <label class="label">B. Dari HP (file MP3)</label>
-    <input type="file" id="mp3File" accept="audio/*">
-    <div id="mp3Status" class="status">Belum ada MP3. Pilih file dari HP lu, beat-nya auto-detect.</div>
-  </div>
-
-  <div class="section-title">⚡ 2. KESULITAN</div>
+  <div class="section-title">⚡ KESULITAN</div>
   <div class="diff-row">
     <button class="diff active" onclick="setDiff(0,this)">EASY</button>
     <button class="diff" onclick="setDiff(1,this)">MEDIUM</button>
     <button class="diff" onclick="setDiff(2,this)">HARD</button>
   </div>
-
   <button class="btn btn-green" onclick="mulaiGame()">▶ MULAI MAIN</button>
-  <button class="btn btn-dark" onclick="alert('CARA MAIN:\\n- Tap ubin ungu yang jatuh.\\n- Pas ketukan drum = PERFECT.\\n- Kalau ubin lewat bawah = GAME OVER.\\n- YouTube: ubin ngikutin BPM yang lu isi.\\n- MP3: ubin ngikutin drum asli lagu.')">❓ CARA MAIN</button>
-  <div class="footer">Made by Rahmad Pratama • Tama-ID • TAMA TILES v2.0</div>
+  <div class="footer">Made by Rahmad Pratama • Tama-ID • V3</div>
 </div>
-
 <script src="https://www.youtube.com/iframe_api"></script>
 <script src="app.js"></script>
 </body>
